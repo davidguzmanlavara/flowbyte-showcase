@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph HOY["HOY · implementado: una instalación por negocio"]
+        direction TB
+        I1[Instalación negocio A<br/>BD · orquestación · credenciales]
+        I2[Instalación negocio B<br/>BD · orquestación · credenciales]
+    end
+    subgraph OBJ["OBJETIVO · planificado: plataforma multiempresa"]
+        direction TB
+        EN[Entrada por canal] --> RT[Resolución del inquilino<br/>en el servidor]
+        RT --> SV[Servicios compartidos]
+        SV --> DT[(Datos con identificador<br/>de inquilino)]
+        SV --> SC[Secretos y cupos<br/>por inquilino]
+    end
+    HOY -.->|evolución| OBJ
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef plan fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray:6 4,color:#475569
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    class I1,I2 impl
+    class EN,RT,SV,DT,SC plan

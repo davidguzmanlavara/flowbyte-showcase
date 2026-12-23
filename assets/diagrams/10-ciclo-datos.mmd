@@ -1,0 +1,12 @@
+flowchart LR
+    M[Mensaje del cliente] --> S[Datos de sesión<br/>valores reales]
+    M -.->|nunca en claro| LLM[Modelo]
+    S --> R[Reserva]
+    S -->|al caducar| X1[Purga]
+    R -->|tras el plazo| X2[Anonimización]
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef plan fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray:6 4,color:#475569
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    class M,S,R,X1,X2 impl
+    class LLM ext

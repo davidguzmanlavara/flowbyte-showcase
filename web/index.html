@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowbyte · Asistente de reservas con IA</title>
+<meta name="description" content="Flowbyte: asistente de reservas con inteligencia artificial para negocios con cita previa. La IA conversa, el sistema ejecuta, el cliente confirma.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="barra" id="inicio-barra">
+  <div class="contenedor barra-int">
+    <a class="marca" href="#inicio" aria-label="Flowbyte, inicio">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#g)"/><path d="M9 10h14M9 16h10M9 22h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="22" r="3" fill="#A5F3FC"/><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs></svg>
+      <span>Flowbyte</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
+    <nav id="menu" class="menu" aria-label="Secciones">
+      <a href="#funcionamiento">Funcionamiento</a>
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#automatizaciones">Automatizaciones</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#pruebas">Pruebas</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="contenedor hero-int">
+    <p class="etiqueta">Vista previa local · proyecto en desarrollo</p>
+    <h1>Reservas con IA,<br><span class="degradado">sin sorpresas en la agenda.</span></h1>
+    <p class="hero-sub">Flowbyte atiende a los clientes de un negocio con cita previa por chat, en lenguaje natural. Consulta la agenda y gestiona reservas, cambios y cancelaciones. <strong>Ningún cambio se ejecuta sin una confirmación explícita del cliente, verificada por el sistema.</strong></p>
+    <div class="lema">
+      <span><b>La IA</b> conversa</span><span class="sep">→</span><span><b>El cliente</b> confirma</span><span class="sep">→</span><span><b>El sistema</b> ejecuta</span>
+    </div>
+    <div class="hero-acciones">
+      <a class="btn btn-prim" href="#funcionamiento">Ver cómo funciona</a>
+      <a class="btn btn-sec" href="#pruebas">Ver resultados de pruebas</a>
+    </div>
+    <div class="cifras">
+      <div><strong>580/580</strong><span>comprobaciones superadas</span></div>
+      <div><strong>18</strong><span>baterías de pruebas</span></div>
+      <div><strong>0</strong><span>acciones del modelo sin confirmar</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="contenedor">
+  <div class="aviso aviso-info">
+    <b>Estado real.</b> Validado en entornos de prueba aislados con un negocio de demostración ficticio, <i>Barbería Nova</i>. Hoy cada instalación atiende a un solo negocio. La plataforma multiempresa es la arquitectura objetivo y <b>todavía no está implementada</b>.
+  </div>
+</div>
+
+<section class="seccion" id="problema">
+  <div class="contenedor">
+    <p class="kicker">El problema</p>
+    <h2>Un asistente de IA conectado a la agenda trae riesgos nuevos</h2>
+    <p class="intro">Los negocios con cita previa (barberías, clínicas, centros de estética, talleres) pierden tiempo gestionando reservas a mano. Automatizarlo con IA alivia esa carga, pero solo si el sistema es fiable.</p>
+    <div class="rejilla r3">
+      <article class="tarjeta"><h3>Citas inventadas</h3><p>El modelo puede confirmar huecos que no existen.</p></article>
+      <article class="tarjeta"><h3>Reservas duplicadas</h3><p>Dos clientes piden el mismo hueco al mismo tiempo.</p></article>
+      <article class="tarjeta"><h3>Cambios no pedidos</h3><p>Un mensaje ambiguo se interpreta como una orden.</p></article>
+      <article class="tarjeta"><h3>Datos expuestos</h3><p>Nombres y teléfonos llegan al proveedor del modelo.</p></article>
+      <article class="tarjeta"><h3>Costes sin control</h3><p>El uso del modelo no tiene límites.</p></article>
+      <article class="tarjeta tarjeta-destacada"><h3>La respuesta de Flowbyte</h3><p>Separar <b>conversar</b> de <b>ejecutar</b>.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion-alt" id="funcionamiento">
+  <div class="contenedor">
+    <p class="kicker">Funcionamiento</p>
+    <h2>Conversar y ejecutar son dos capas separadas</h2>
+    <figure class="figura"><img class="media" src="/assets/diagrams/01-solucion.svg" alt="Flujo resumido: el asistente consulta y prepara; el cliente confirma; una lógica determinista ejecuta y verifica" loading="lazy"><figcaption>Del mensaje del cliente a la reserva verificada.</figcaption></figure>
+    <div class="rejilla r3">
+      <article class="tarjeta capa"><span class="num">1</span><h3>Conversación</h3><p class="quien">Modelo de lenguaje</p><p>Entiende la petición, consulta la disponibilidad y <b>prepara</b> una solicitud. No puede crear, modificar ni cancelar.</p></article>
+      <article class="tarjeta capa"><span class="num">2</span><h3>Confirmación</h3><p class="quien">Lógica determinista</p><p>Interpreta el «sí» o el «no» del cliente <b>sin el modelo</b>. La sesión la fija el servidor, no el modelo.</p></article>
+      <article class="tarjeta capa"><span class="num">3</span><h3>Ejecución</h3><p class="quien">Base de datos y agenda</p><p>Bloquea la franja, valida, actúa sobre la agenda y <b>verifica</b> antes de confirmar. Lo incierto pasa a revisión manual.</p></article>
+    </div>
+    <figure class="figura mt"><img src="/assets/diagrams/06-conversacion.svg" alt="Secuencia de una conversación con reserva" loading="lazy"><figcaption>Secuencia de una conversación, con datos ficticios.</figcaption></figure>
+    <div class="rejilla r-lado mt">
+      <figure class="figura"><img class="estrecha" src="/assets/diagrams/07-ciclo-reserva.svg" alt="Estados de una reserva" loading="lazy"><figcaption>Ciclo de vida de una reserva.</figcaption></figure>
+      <div class="tarjeta"><h3>Ante la duda, revisión humana</h3><p>Si el resultado de una operación es incierto, por ejemplo porque la agenda no responde, la reserva no se confirma: pasa a <b>revisión manual</b>. El reconciliador detecta después los estados atascados y los corrige o los señala.</p><h3 class="mt">Modificaciones atómicas</h3><p>Al cambiar una cita se libera la franja antigua y se reserva la nueva, o no cambia nada.</p><h3 class="mt">Concurrencia</h3><p>Si dos clientes piden el mismo hueco a la vez, un bloqueo en la base de datos garantiza que solo uno lo obtiene.</p></div>
+    </div>
+    <div class="aviso aviso-pend"><b>Captura de una conversación real: pendiente.</b> En el entorno aislado el modelo de lenguaje está simulado y responde con un texto fijo, así que una captura no representaría el funcionamiento real. Se tomará en una sesión de pruebas autorizada con el modelo real y datos ficticios.</div>
+  </div>
+</section>
+
+<section class="seccion" id="funcionalidades">
+  <div class="contenedor">
+    <p class="kicker">Funcionalidades</p>
+    <h2>Qué está hecho y qué falta</h2>
+    <div class="leyenda" role="list">
+      <span class="estado est-ok" role="listitem">Implementado y probado</span>
+      <span class="estado est-parcial" role="listitem">Parcial</span>
+      <span class="estado est-plan" role="listitem">Planificado</span>
+    </div>
+    <div class="rejilla r3">
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Chat en lenguaje natural</h3><p>En español, con respuestas controladas.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Disponibilidad en la agenda</h3><p>Huecos calculados con la agenda y las reglas del negocio.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Reservar, modificar y cancelar</h3><p>Siempre con confirmación explícita del cliente.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Concurrencia segura</h3><p>Un bloqueo en la base de datos impide reservas duplicadas.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Datos ocultos al modelo</h3><p>Nombres, teléfonos y códigos se sustituyen por marcadores.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Límites de uso del modelo</h3><p>Cupos y control de gasto, con respuesta controlada al agotarse.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Reconciliación y conservación</h3><p>Corrección de estados atascados; purga y anonimización con plazos.</p></article>
+      <article class="func parcial"><span class="estado est-parcial">Parcial</span><h3>Límites por IP</h3><p>Probado en un entorno aislado; despliegue público pendiente.</p></article>
+      <article class="func parcial"><span class="estado est-parcial">Parcial</span><h3>Configuración por negocio</h3><p>El nombre es configurable; horario, idioma y textos todavía no.</p></article>
+      <article class="func plan"><span class="estado est-plan">Planificado</span><h3>Panel de administración y API</h3><p>Gestión autenticada para el propietario del negocio.</p></article>
+      <article class="func plan"><span class="estado est-plan">Planificado</span><h3>Plataforma multiempresa</h3><p>Diagnóstico y diseño hechos; implementación pendiente.</p></article>
+      <article class="func plan"><span class="estado est-plan">Planificado</span><h3>Más idiomas y recursos</h3><p>Otros idiomas y varios profesionales por negocio.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion-alt" id="arquitectura">
+  <div class="contenedor">
+    <p class="kicker">Arquitectura</p>
+    <h2>Procesos generados por código, reglas en la base de datos</h2>
+    <figure class="figura"><img src="/assets/diagrams/02-arquitectura-general.svg" alt="Arquitectura general: chat web, orquestación en n8n, modelo de lenguaje, MariaDB y Google Calendar" loading="lazy"><figcaption>Arquitectura general. Azul: implementado · ámbar: parcial · gris discontinuo: planificado · verde: servicio externo.</figcaption></figure>
+    <div class="rejilla r3 mt">
+      <article class="tarjeta"><h3>Orquestación</h3><p>Procesos en n8n <b>generados desde Python</b>: reproducibles, revisables y auditados automáticamente antes de cada despliegue.</p></article>
+      <article class="tarjeta"><h3>Fuente de verdad</h3><p>MariaDB con procedimientos almacenados. Franjas, solapes, estados y bloqueos no dependen de la orquestación ni del modelo.</p></article>
+      <article class="tarjeta"><h3>Cambios seguros</h3><p>Migraciones versionadas con marcha atrás probada y un usuario de aplicación con permisos mínimos.</p></article>
+    </div>
+    <figure class="figura mt"><img src="/assets/diagrams/03-vista-general.svg" alt="Vista general de componentes y su estado" loading="lazy"><figcaption>Componentes y su estado.</figcaption></figure>
+    <figure class="figura mt"><img src="/assets/diagrams/04-relacion-capas.svg" alt="Relación entre el panel y la API (planificados) y el chat, el motor de IA y las operaciones (implementados)" loading="lazy"><figcaption>El panel y la API (planificados) usarán las mismas operaciones que el chat.</figcaption></figure>
+    <figure class="figura mt"><img src="/assets/diagrams/05-multiempresa.svg" alt="Hoy: una instalación por negocio. Objetivo: plataforma multiempresa" loading="lazy"><figcaption>Multiempresa: hoy, una instalación por negocio; el objetivo está planificado.</figcaption></figure>
+    <div class="aviso aviso-plan"><b>Multiempresa: planificado.</b> Falta el identificador de inquilino en los datos, el bloqueo por inquilino, la resolución del inquilino en el servidor y las pruebas de aislamiento cruzado. Hasta entonces, Flowbyte no se presenta como SaaS multiempresa.</div>
+  </div>
+</section>
+
+<section class="seccion" id="automatizaciones">
+  <div class="contenedor">
+    <p class="kicker">Automatizaciones</p>
+    <h2>Procesos que se comprueban antes de desplegarse</h2>
+    <figure class="figura"><img src="/assets/diagrams/08-procesos.svg" alt="Procesos automatizados" loading="lazy"><figcaption>Conversación, ejecución y procesos de fondo.</figcaption></figure>
+    <div class="rejilla r2 mt">
+      <figure class="figura captura"><img src="/assets/screenshots/01-n8n-procesos-desplegados.png" alt="Lista de procesos de Flowbyte desplegados en n8n" loading="lazy"><figcaption><span class="real">Captura real</span> Procesos desplegados en n8n, en una instancia de pruebas desechable con datos ficticios. Incluye el proceso auxiliar de pruebas, marcado como «NO PRODUCCIÓN».</figcaption></figure>
+      <figure class="figura captura"><img src="/assets/screenshots/02-n8n-confirmacion-determinista.png" alt="Proceso de confirmación determinista en el editor de n8n" loading="lazy"><figcaption><span class="real">Captura real</span> Confirmación determinista: decide y lanza la operación sin el modelo. Se han ocultado las referencias internas a otros procesos.</figcaption></figure>
+    </div>
+    <ul class="checks mt">
+      <li>Todas las salidas de error están conectadas.</li>
+      <li>Las referencias entre procesos apuntan a procesos existentes.</li>
+      <li>Los procesos de producción no guardan el contenido de las ejecuciones.</li>
+      <li>No hay claves ni secretos en claro.</li>
+      <li>Las herramientas del modelo son exactamente las previstas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion seccion-alt" id="seguridad">
+  <div class="contenedor">
+    <p class="kicker">Seguridad y privacidad</p>
+    <h2>Privacidad por diseño, no por política</h2>
+    <div class="rejilla r2">
+      <figure class="figura"><img src="/assets/diagrams/09-privacidad-modelo.svg" alt="Sustitución de datos personales por marcadores antes de llegar al modelo" loading="lazy"><figcaption>Los datos personales se sustituyen por marcadores antes de llegar al modelo (ejemplo ficticio).</figcaption></figure>
+      <figure class="figura"><img src="/assets/diagrams/10-ciclo-datos.svg" alt="Ciclo de vida de los datos" loading="lazy"><figcaption>Ciclo de vida de los datos: purga y anonimización con plazos.</figcaption></figure>
+    </div>
+    <div class="rejilla r3 mt">
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>El modelo no ejecuta</h3><p>Solo tiene herramientas de consulta y preparación.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Permisos mínimos</h3><p>La aplicación solo ejecuta los procedimientos que necesita.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado y probado</span><h3>Ejecuciones sin contenido</h3><p>La orquestación no guarda los mensajes de los clientes.</p></article>
+      <article class="func ok"><span class="estado est-ok">Implementado</span><h3>Secretos fuera del código</h3><p>Credenciales e identificadores se inyectan desde el entorno.</p></article>
+      <article class="func parcial"><span class="estado est-parcial">Parcial</span><h3>Punto de entrada restringido</h3><p>Probado en un entorno aislado; despliegue pendiente.</p></article>
+      <article class="func plan"><span class="estado est-plan">Planificado</span><h3>Aislamiento entre empresas</h3><p>Hoy, una instalación por negocio.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="pruebas">
+  <div class="contenedor">
+    <p class="kicker">Pruebas y validación</p>
+    <h2>Probado en entornos desechables y aislados</h2>
+    <figure class="figura"><img src="/assets/diagrams/11-metodologia-pruebas.svg" alt="Metodología de pruebas en pila desechable" loading="lazy"><figcaption>Se crea la pila, se comprueba su aislamiento, se ejecutan las baterías y se destruye.</figcaption></figure>
+    <figure class="figura mt"><img src="/assets/diagrams/resultados-pruebas.svg" alt="Resultados de pruebas del 23/12/2026: 580 de 580 comprobaciones superadas en 18 baterías" loading="lazy"><figcaption>Resultados del 23/12/2026, agrupados por entorno y alcance.</figcaption></figure>
+    <div class="aviso aviso-info"><b>Alcance.</b> Ninguna batería llama al modelo de lenguaje real ni a una agenda real: validan la lógica del sistema con dobles de prueba. No sustituyen a una validación con servicios reales ni a pruebas de carga.</div>
+  </div>
+</section>
+
+<section class="seccion seccion-alt" id="roadmap">
+  <div class="contenedor">
+    <p class="kicker">Roadmap</p>
+    <h2>De un negocio a una plataforma</h2>
+    <figure class="figura"><img src="/assets/diagrams/12-roadmap.svg" alt="Fases del roadmap" loading="lazy"></figure>
+    <ol class="fases">
+      <li class="fase parcial"><span class="estado est-parcial">Parcial</span><h3>Configuración por negocio</h3><p>Horario, zona horaria, textos del asistente y catálogo fuera del código.</p></li>
+      <li class="fase plan"><span class="estado est-plan">Planificado</span><h3>Despliegue público del chat</h3><p>Punto de entrada con límites por IP, revisión legal del tratamiento de datos y credenciales por entorno.</p></li>
+      <li class="fase plan"><span class="estado est-plan">Planificado</span><h3>Multiempresa</h3><p>Identificador de inquilino, bloqueo por inquilino y pruebas de aislamiento cruzado.</p></li>
+      <li class="fase plan"><span class="estado est-plan">Planificado</span><h3>Panel y API</h3><p>Administración autenticada con roles; secretos y cupos por inquilino.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="seccion" id="tecnologias">
+  <div class="contenedor">
+    <p class="kicker">Tecnologías</p>
+    <h2>Stack</h2>
+    <div class="chips"><span>n8n</span><span>Python</span><span>MariaDB 12</span><span>Gemini</span><span>Google Calendar API</span><span>Docker</span><span>nginx</span><span>Node.js</span><span>Bash</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><b>© 2026 Flowbyte. Todos los derechos reservados.</b></p>
+    <p>Contenido presentado solo con fines informativos y de portfolio. No es software de código abierto y no se concede ninguna licencia ni autorización general para reutilizar el software, su diseño ni estos materiales. <i>Barbería Nova</i> es un negocio ficticio; los datos de los ejemplos son ficticios. Los nombres de productos de terceros pertenecen a sus titulares.</p>
+    <p class="pie-nota">Vista previa local. Documentación completa en la carpeta <code>docs/</code> del repositorio.</p>
+  </div>
+</footer>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="visor-cerrar" aria-label="Cerrar">×</button>
+  <img alt="">
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

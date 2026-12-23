@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor C as Cliente
+    participant A as Asistente IA
+    participant M as Modelo de lenguaje
+    participant D as Base de datos
+    participant G as Confirmación
+    participant K as Agenda
+
+    rect rgb(238, 242, 255)
+    Note over C,D: Conversación · el modelo consulta y prepara
+    C->>A: «¿Tenéis hueco el viernes por la tarde?»
+    A->>M: Mensaje con datos personales ya sustituidos
+    M->>A: Herramienta: consultar disponibilidad
+    A->>D: Huecos libres del viernes
+    D-->>A: 16:00 · 16:30 · 18:00
+    A-->>C: Propone los huecos
+    C->>A: «A las 16:00, a nombre de Ana»
+    M->>A: Herramienta: preparar solicitud
+    A->>D: Solicitud pendiente de la sesión
+    A-->>C: «¿Confirmas el viernes a las 16:00?»
+    end
+
+    rect rgb(236, 253, 245)
+    Note over C,K: Ejecución · determinista, sin modelo
+    C->>G: «Sí»
+    G->>D: Bloquea la franja y valida
+    G->>K: Crea el evento
+    G->>K: Verifica el evento
+    G->>D: Reserva confirmada
+    G-->>C: «Reserva confirmada»
+    end

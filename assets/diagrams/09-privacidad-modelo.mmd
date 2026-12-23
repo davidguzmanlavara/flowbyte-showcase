@@ -1,0 +1,9 @@
+flowchart LR
+    U["«Soy Ana, mi teléfono es 600 000 000»"] --> P[Sustitución por marcadores]
+    P --> M["«Soy [NOM1], mi teléfono es [TEL1]»"]
+    M --> LLM[Modelo]
+    P -. valores reales .-> DB[(Base de datos<br/>ligados a la sesión)]
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    class U,P,M,DB impl
+    class LLM ext

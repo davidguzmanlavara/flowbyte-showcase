@@ -1,0 +1,11 @@
+flowchart LR
+    A[Crear pila<br/>desechable] --> B[Desplegar procesos<br/>credenciales ficticias]
+    B --> C{Comprobar<br/>aislamiento}
+    C -->|OK| D[Ejecutar baterías]
+    C -->|fallo| X[Detener]
+    D --> E[Destruir pila]
+    E --> F[Verificar que<br/>no quedan restos]
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef stop fill:#FEF2F2,stroke:#DC2626,stroke-width:1.5px,color:#7F1D1D
+    class A,B,C,D,E,F impl
+    class X stop

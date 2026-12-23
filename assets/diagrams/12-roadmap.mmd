@@ -1,0 +1,12 @@
+flowchart LR
+    F0["Hoy<br/>núcleo implementado<br/>y probado"] --> F1["Fase 1<br/>Configuración<br/>por negocio"]
+    F1 --> F2["Fase 2<br/>Despliegue público<br/>del chat"]
+    F2 --> F3["Fase 3<br/>Modelo<br/>multiempresa"]
+    F3 --> F4["Fase 4<br/>Panel y API de<br/>administración"]
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef plan fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray:6 4,color:#475569
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    class F0 impl
+    class F1 parcial
+    class F2,F3,F4 plan

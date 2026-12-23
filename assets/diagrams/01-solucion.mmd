@@ -1,0 +1,12 @@
+flowchart LR
+    C([Cliente]) -->|1 · pide cita| A[Asistente IA]
+    A -->|2 · consulta| D[(Disponibilidad)]
+    A -->|3 · prepara| S[Solicitud<br/>pendiente]
+    S -->|4 · «¿confirmas?»| C
+    C -->|5 · «sí»| G{Confirmación<br/>determinista}
+    G -->|6 · ejecuta y verifica| R[(Reserva<br/>+ agenda)]
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef plan fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray:6 4,color:#475569
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    class A,S,G,D,R impl

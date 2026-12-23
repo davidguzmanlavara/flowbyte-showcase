@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph ENT["Punto de entrada"]
+        direction TB
+        CH[Chat web] --> PX[Proxy con límites por IP<br/><i>parcial: probado en pruebas</i>]
+    end
+    subgraph MOT["Motor de orquestación"]
+        direction TB
+        AS[Asistente IA] --> TL[Herramientas<br/>del modelo]
+        AS --> GC[Confirmación<br/>determinista]
+        GC --> OP[Operaciones<br/>de reserva]
+        BG[Procesos de fondo<br/>reconciliación · errores]
+    end
+    subgraph DAT["Datos y servicios"]
+        direction TB
+        DB[(Base de datos<br/>reglas · estado · auditoría)]
+        CAL[Agenda]
+        LLM[Modelo de lenguaje]
+    end
+    PX --> AS
+    AS <--> LLM
+    TL --> DB
+    OP --> DB
+    OP --> CAL
+    BG --> DB
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef trig fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#334155
+    class CH,AS,TL,GC,OP,BG,DB impl
+    class PX parcial
+    class CAL,LLM ext

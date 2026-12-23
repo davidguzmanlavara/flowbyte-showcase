@@ -1,0 +1,25 @@
+# Material privado: nunca se publica
+_no_publicar/
+
+# Datos de ejecución local de la vista previa
+web/.servidor.pid
+*.pid
+
+# Cachés y temporales
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+*~
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Entorno y credenciales
+.env
+.env.*

@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph CONV["Conversación"]
+        direction TB
+        AS[Asistente IA] -->|herramienta| DI[Consultar<br/>disponibilidad]
+        AS -->|herramienta| PR[Preparar<br/>solicitud]
+    end
+    subgraph EJE["Ejecución"]
+        direction TB
+        GE[Gestionar<br/>confirmación] --> CR[Crear]
+        GE --> MO[Modificar]
+        GE --> CA[Cancelar]
+    end
+    subgraph FON["Procesos de fondo"]
+        direction TB
+        T([Periódico]) --> RE[Reconciliador]
+        X([Cualquier error]) --> ER[Gestor de errores]
+    end
+    AS -->|«sí» / «no»| GE
+    EJE ~~~ FON
+    classDef impl fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef parcial fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    classDef ext fill:#ECFDF5,stroke:#059669,stroke-width:1.5px,color:#064E3B
+    classDef trig fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#334155
+    class AS,DI,PR,GE,CR,MO,CA,RE,ER impl
+    class T,X trig

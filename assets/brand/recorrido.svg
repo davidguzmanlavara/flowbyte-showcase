@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Recorrido de una reserva en Flowbyte</title>
+  <desc id="d">Cliente, asistente IA, validación del sistema y reserva. El asistente solo consulta y prepara; el cliente confirma de forma explícita; el sistema bloquea, valida, actúa sobre la agenda y verifica antes de confirmar.</desc>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#6366F1"/>
+    </marker>
+    <clipPath id="clip"><rect width="1280" height="330" rx="18"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="330" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="0" y="0" width="1280" height="6" fill="url(#bar)" clip-path="url(#clip)"/>
+  <text x="40" y="48" font-size="13" font-weight="700" fill="#4F46E5" letter-spacing="1.6">RECORRIDO DE UNA RESERVA</text>
+
+  <!-- Tarjetas -->
+  <g font-size="14.5" fill="#475569">
+    <!-- 1 Cliente -->
+    <rect x="40" y="76" width="262" height="196" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="74" cy="110" r="16" fill="#4F46E5"/>
+    <text x="74" y="115.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="100" y="116" font-size="19" font-weight="700" fill="#1E1B4B">Cliente</text>
+    <text x="60" y="160">Escribe en el chat en</text>
+    <text x="60" y="182">lenguaje natural: pide</text>
+    <text x="60" y="204">cita, la cambia o la anula.</text>
+
+    <!-- 2 Asistente IA -->
+    <rect x="346" y="76" width="262" height="196" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="380" cy="110" r="16" fill="#4F46E5"/>
+    <text x="380" y="115.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="406" y="116" font-size="19" font-weight="700" fill="#1E1B4B">Asistente IA</text>
+    <text x="366" y="160">Entiende la petición,</text>
+    <text x="366" y="182">consulta disponibilidad y</text>
+    <text x="366" y="204"><tspan font-weight="700" fill="#1E1B4B">prepara</tspan> una solicitud.</text>
+    <text x="366" y="246" font-size="12.5" fill="#64748B">No puede crear, cambiar ni cancelar.</text>
+
+    <!-- 3 Validación -->
+    <rect x="672" y="76" width="262" height="196" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="706" cy="110" r="16" fill="#4F46E5"/>
+    <text x="706" y="115.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="732" y="116" font-size="19" font-weight="700" fill="#1E1B4B">Validación</text>
+    <text x="692" y="160">Lógica determinista, sin el</text>
+    <text x="692" y="182">modelo: bloquea la franja,</text>
+    <text x="692" y="204">valida reglas y actúa en</text>
+    <text x="692" y="226">la agenda.</text>
+
+    <!-- 4 Reserva -->
+    <rect x="978" y="76" width="262" height="196" rx="14" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <circle cx="1012" cy="110" r="16" fill="#059669"/>
+    <text x="1012" y="115.5" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="1038" y="116" font-size="19" font-weight="700" fill="#065F46">Reserva</text>
+    <text x="998" y="160">Se confirma solo cuando</text>
+    <text x="998" y="182">el evento existe en la</text>
+    <text x="998" y="204">agenda. Si el resultado es</text>
+    <text x="998" y="226">incierto: revisión manual.</text>
+  </g>
+
+  <!-- Flechas -->
+  <path d="M306 174H340" stroke="#6366F1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M612 174H666" stroke="#6366F1" stroke-width="2.5" marker-end="url(#arr)"/>
+  <path d="M938 174H972" stroke="#6366F1" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Confirmación explícita -->
+  <rect x="540" y="286" width="200" height="28" rx="14" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="640" y="305" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="middle">«Sí» explícito del cliente</text>
+  <path d="M640 286V178" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>

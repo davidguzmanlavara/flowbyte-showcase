@@ -1,0 +1,15 @@
+stateDiagram-v2
+    direction TB
+    state "Revisión manual" as Revision
+    [*] --> Pendiente: El cliente confirma
+    Pendiente --> Procesando: Franja bloqueada y validada
+    Procesando --> Confirmada: Evento creado y verificado
+    Procesando --> Revision: Resultado incierto
+    Procesando --> Rechazada: Franja ocupada o no válida
+    Revision --> Confirmada: Reconciliación o revisión humana
+    Revision --> Cancelada
+    Confirmada --> Modificada: Cambio confirmado
+    Confirmada --> Cancelada: Cancelación confirmada
+    Modificada --> Cancelada
+    Cancelada --> [*]
+    Rechazada --> [*]
